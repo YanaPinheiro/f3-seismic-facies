@@ -19,7 +19,7 @@ f3-seismic-facies/
 ├── .gitignore                 # Ignored temporary files, large archives, weights, and arrays
 ├── f3-tarefa-final.ipynb      # Main Kaggle notebook (data setup, training, evaluation, exports)
 └── results/                   # Lightweight evaluation summaries (CSVs and figures, when added)
-
+```
 Note on Large Files & Dataset Storage: Raw F3 seismic volumes, large intermediate arrays (.npy, .npz), model checkpoints (.pt, .pth), and full output archives (such as f3_outputs.zip at ~401 MB) are kept out of standard Git commits due to GitHub's 100 MB per-file limit and are retained locally or loaded on demand during notebook execution.
 ​Reproducibility & Workflow
 ​1. Dataset preparation: The F3 Netherlands dataset (Alaudah et al., 2019) is retrieved and extracted inside the notebook environment rather than committed directly to the repository.
