@@ -19,10 +19,10 @@ Este repositório organiza o código e os artefatos experimentais desenvolvidos 
 
 ## 🎯 2. Objetivos
 
-* Determinar quantos inlines rotulados são necessários para chegar perto do desempenho do modelo totalmente supervisionado na segmentação das 6 fácies do dataset F3 Holanda (`Teste 1` e `Teste 2`)[span_10](start_span)[span_10](end_span)[span_11](start_span)[span_11](end_span).
-* Realizar pré-treinamento autossupervisionado sem rótulos em todo o volume F3 de modo que pares positivos (versões aumentadas do mesmo patch) se aproximem no espaço latente enquanto patches diferentes se afastem[span_12](start_span)[span_12](end_span)[span_13](start_span)[span_13](end_span).
-* Comparar o ajuste fino com `1%`, `5%`, `10%` e `100%` dos inlines de treino contra a mesma rede treinada do zero (`Scratch`) nas mesmas partições e em múltiplas sementes aleatórias[span_14](start_span)[span_14](end_span)[span_15](start_span)[span_15](end_span).
-* Construir a curva de `mIoU` contra a fração de rótulos em conjunto com atributos físicos de 4 canais, testes de ruído, incerteza espacial e diagnósticos (`mIoU`, `MCC`, matriz de confusão, UMAP e ROC)[span_16](start_span)[span_16](end_span).
+* Determinar quantos inlines rotulados são necessários para chegar perto do desempenho do modelo totalmente supervisionado na segmentação das 6 fácies do dataset F3 Holanda (`Teste 1` e `Teste 2`).
+* Realizar pré-treinamento autossupervisionado sem rótulos em todo o volume F3 de modo que pares positivos (versões aumentadas do mesmo patch) se aproximem no espaço latente enquanto patches diferentes se afastem.
+* Comparar o ajuste fino com `1%`, `5%`, `10%` e `100%` dos inlines de treino contra a mesma rede treinada do zero (`Scratch`) nas mesmas partições e em múltiplas sementes aleatórias.
+* Construir a curva de `mIoU` contra a fração de rótulos em conjunto com atributos físicos de 4 canais, testes de ruído, incerteza espacial e diagnósticos (`mIoU`, `MCC`, matriz de confusão, UMAP e ROC).
 
 ---
 
