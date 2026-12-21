@@ -1,58 +1,58 @@
-# 🌍 Segmentação de Fácies Sísmicas F3 (`f3-seismic-facies`)
+# 🌍 F3 Seismic Facies Segmentation (`f3-seismic-facies`)
 
-> Benchmark experimental multissemente para segmentação de fácies sísmicas em 6 classes no dataset F3 Holanda (Alaudah et al., 2019), desenvolvido para o trabalho **B3 (Poucos rótulos: pré-treino autossupervisionado e ajuste fino)**, comparando **ExactUNet do zero (`Scratch`)** e pré-treinamento autossupervisionado contrastivo **SimCLR** seguido de ajuste fino em diferentes frações de rótulos (`1%`, `5%`, `10%` e `100%`), testes de estresse com ruído e atributos físicos de 4 canais.
+> Multi-seed experimental benchmark for 6-class seismic facies segmentation on the F3 Netherlands dataset (Alaudah et al., 2019), developed for task **B3 (Few labels: self-supervised pretraining and fine-tuning)**, comparing **ExactUNet from scratch (`Scratch`)** and **SimCLR** contrastive self-supervised pretraining followed by fine-tuning across label fractions (`1%`, `5%`, `10%`, and `100%`), noise stress tests, and 4-channel physical attributes.
 
-> 🎓 **Finalidade e Contexto Acadêmico:** Este repositório foi desenvolvido como trabalho computacional individual da disciplina **Tópicos Especiais em Processamento**, do **Programa de Pós-Graduação em Geofísica** da Universidade Federal do Pará (**UFPA**), ministrada pelo **Prof. Dr. José Jadsom Sampaio de Figueiredo**, para atender às exigências da disciplina e ser utilizado em um artigo comparativo.
-
----
-
-## 📌 1. Visão Geral do Projeto
-
-Este repositório organiza o código e os artefatos experimentais desenvolvidos para a segmentação de fácies sísmicas em 6 classes no benchmark F3 Holanda (Alaudah et al., 2019) no estudo **B3**. Apoiado na literatura de aprendizado de representações autossupervisionado e segmentação sísmica (Chen et al., 2020; He et al., 2021; Monteiro et al., 2022), o trabalho **B3** investiga quantos inlines rotulados são necessários para se aproximar do modelo totalmente supervisionado, abordando:
-
-* 🎯 **Paradigmas de Treinamento:** Treinamento supervisionado do zero (`Scratch`) versus pré-treinamento contrastivo autossupervisionado (`SimCLR`) com ajuste fino posterior usando `ExactUNet`.
-* 📊 **Eficiência de Rótulos:** Avaliação de desempenho em subconjuntos com poucos e com todos os rótulos (frações de `1%`, `5%`, `10%` e `100%` dos inlines de treino) em múltiplas sementes aleatórias, tendo como resultado central a curva de `mIoU` contra a fração de rótulos.
-* 🛰️ **Representações de Entrada e Robustez:** Avaliação de atributos físicos de 4 canais e testes de resistência sob perturbações de ruído e incerteza espacial.
-* 🔍 **Avaliação Diagnóstica:** Análise do comportamento do modelo por meio de mIoU, MCC, matrizes de confusão, projeções UMAP, curvas ROC e mapas de entropia espacial.
+> 🎓 **Academic Purpose and Context:** This repository was developed as an individual computational project for the course **Special Topics in Processing** (*Tópicos Especiais em Processamento*), in the **Graduate Program in Geophysics** at the Federal University of Pará (**UFPA**), taught by **Prof. Dr. José Jadsom Sampaio de Figueiredo**, to fulfill course requirements and support a comparative paper.
 
 ---
 
-## 🎯 2. Objetivos
+## 📌 1. Project Overview
 
-* Determinar quantos inlines rotulados são necessários para chegar perto do desempenho do modelo totalmente supervisionado na segmentação das 6 fácies do dataset F3 Holanda (`Teste 1` e `Teste 2`).
-* Realizar pré-treinamento autossupervisionado sem rótulos em todo o volume F3 de modo que pares positivos (versões aumentadas do mesmo patch) se aproximem no espaço latente enquanto patches diferentes se afastem.
-* Comparar o ajuste fino com `1%`, `5%`, `10%` e `100%` dos inlines de treino contra a mesma rede treinada do zero (`Scratch`) nas mesmas partições e em múltiplas sementes aleatórias.
-* Construir a curva de `mIoU` contra a fração de rótulos em conjunto com atributos físicos de 4 canais, testes de ruído, incerteza espacial e diagnósticos (`mIoU`, `MCC`, matriz de confusão, UMAP e ROC).
+This repository organizes the code and experimental artifacts developed for 6-class seismic facies segmentation on the F3 Netherlands benchmark (Alaudah et al., 2019) in study **B3**. Grounded in the self-supervised representation learning and seismic segmentation literature (Chen et al., 2020; He et al., 2021; Monteiro et al., 2022), task **B3** investigates how many labeled inlines are needed to approach the fully supervised model, covering:
+
+- 🎯 **Training Paradigms:** Supervised training from scratch (`Scratch`) versus contrastive self-supervised pretraining (`SimCLR`) with subsequent fine-tuning using `ExactUNet`.
+- 📊 **Label Efficiency:** Performance evaluation across low-label and full-label subsets (`1%`, `5%`, `10%`, and `100%` of training inlines) over multiple random seeds, with the `mIoU` versus label fraction curve as a central outcome.
+- 🛰️ **Input Representations and Robustness:** Evaluation of 4-channel physical attributes and stress tests under noise perturbations and spatial uncertainty.
+- 🔍 **Diagnostic Evaluation:** Analysis of model behavior via mIoU, MCC, confusion matrices, UMAP projections, ROC curves, and spatial entropy maps.
 
 ---
 
-## 🧠 3. Fundamentação Teórica e Formulações Matemáticas
+## 🎯 2. Objectives
 
-### A. Benchmark Geológico F3 Holanda e Regiões de Teste Separadas no Espaço
-O bloco F3 da Holanda, no Mar do Norte, disponibiliza um benchmark sísmico e geológico 3D público com seis classes de fácies litoestratigráficas e regiões de teste separadas no espaço (`Teste 1` e `Teste 2` em torno da região de treino) para que a autocorrelação espacial não inflacione os resultados (Alaudah et al., 2019). O contexto em nível de seção ajuda a capturar a continuidade estratigráfica e as relações de profundidade nas fatias sísmicas (Alaudah et al., 2019; Monteiro et al., 2022).
+- Determine how many labeled inlines are required to approach the performance of the fully supervised model on 6-facies segmentation of the F3 Netherlands dataset (`Test 1` and `Test 2`).
+- Perform label-free self-supervised pretraining across the full F3 volume so that positive pairs (augmented versions of the same patch) move closer together in latent space while different patches move apart.
+- Compare fine-tuning with `1%`, `5%`, `10%`, and `100%` of training inlines against the same network trained from scratch (`Scratch`) on identical splits and across multiple random seeds.
+- Build the `mIoU` versus label fraction curve alongside 4-channel physical attributes, noise tests, spatial uncertainty, and diagnostics (`mIoU`, `MCC`, confusion matrix, UMAP, and ROC).
 
-### B. Aprendizado Contrastivo Autossupervisionado (`SimCLR`)
-A anotação manual de dados sísmicos é cara e demorada, o que motiva o pré-treinamento autossupervisionado sem rótulos manuais em todo o volume F3 (Monteiro et al., 2022). No aprendizado contrastivo, versões aumentadas do mesmo patch (pares positivos) se aproximam no espaço latente enquanto patches diferentes se afastam, sem uso de rótulos nessa etapa, otimizando uma perda cruzada normalizada escalada por temperatura (`NT-Xent`) com codificador base $f(\cdot)$ e cabeça de projeção não linear $g(\cdot)$ antes da transferência para tarefas posteriores (Chen et al., 2020).
+---
 
-Para um par positivo $(i, j)$ em um lote de $2N$ amostras aumentadas, a perda `NT-Xent` com temperatura $\tau > 0$ e similaridade do cosseno $\text{sim}(u, v) = \frac{u^\top v}{\|u\| \|v\|}$ é dada por:
+## 🧠 3. Theoretical Background and Mathematical Formulations
+
+### A. F3 Netherlands Geological Benchmark and Spatially Separated Test Regions
+The F3 block in the Netherlands sector of the North Sea provides a public 3D seismic and geological benchmark with six lithostratigraphic facies classes and spatially separated test regions (`Test 1` and `Test 2` surrounding the training region) so spatial autocorrelation does not inflate results (Alaudah et al., 2019). Section-level context helps capture stratigraphic continuity and depth relationships across seismic slices (Alaudah et al., 2019; Monteiro et al., 2022).
+
+### B. Self-Supervised Contrastive Learning (`SimCLR`)
+Manual seismic annotation is costly and time-consuming, motivating self-supervised pretraining without manual labels across the full F3 volume (Monteiro et al., 2022). In contrastive learning, augmented versions of the same patch (positive pairs) are pulled closer in latent space while different patches are pushed apart, without using labels at this stage, optimizing a temperature-scaled normalized cross-entropy loss (`NT-Xent`) with base encoder $f(\cdot)$ and nonlinear projection head $g(\cdot)$ prior to downstream transfer (Chen et al., 2020).
+
+For a positive pair $(i, j)$ in a batch of $2N$ augmented samples, the `NT-Xent` loss with temperature $\tau > 0$ and cosine similarity $\text{sim}(u, v) = \frac{u^\top v}{\|u\| \|v\|}$ is given by:
 
 $$\ell_{i,j} = -\log \frac{\exp(\text{sim}(z_i, z_j) / \tau)}{\sum_{k=1}^{2N} \mathbb{I}_{[k \neq i]} \exp(\text{sim}(z_i, z_k) / \tau)}$$
 
-em que $z_i = g(h_i)$ e $h_i = f(\tilde{x}_i)$ (Chen et al., 2020).
+where $z_i = g(h_i)$ and $h_i = f(\tilde{x}_i)$ (Chen et al., 2020).
 
-### C. Autoencoding Mascarado e Conceitos de Representação Autossupervisionada
-Os autoencoders mascarados (MAE) reconstroem trechos mascarados de uma entrada a partir de observações parciais por meio de uma arquitetura assimétrica de codificador e decodificador, evidenciando como objetivos autossupervisionados reduzem redundância e constroem representações transferíveis para visão computacional e segmentação (He et al., 2021).
+### C. Masked Autoencoding and Self-Supervised Representation Concepts
+Masked autoencoders (MAE) reconstruct masked portions of an input from partial observations through an asymmetric encoder–decoder architecture, showing how self-supervised objectives reduce redundancy and build transferable representations for computer vision and segmentation (He et al., 2021).
 
-Considerando trechos visíveis $x_{\text{vis}}$ e tokens mascarados com codificação posicional, um codificador $f_{\text{enc}}$ e um decodificador leve $f_{\text{dec}}$ reconstroem os valores $\hat{x}_{\text{mask}}$ nos índices mascarados $\mathcal{M}$, tipicamente otimizados por erro quadrático médio:
+Given visible patches $x_{\text{vis}}$ and position-encoded masked tokens, an encoder $f_{\text{enc}}$ and a lightweight decoder $f_{\text{dec}}$ reconstruct the values $\hat{x}_{\text{mask}}$ over masked indices $\mathcal{M}$, typically optimized via mean squared error:
 
 $$\mathcal{L}_{\text{MAE}} = \frac{1}{\vert{}\mathcal{M}\vert{}} \sum_{p \in \mathcal{M}} \left\Vert{} \hat{x}_p - x_p \right\Vert{}_2^2$$
 
 (He et al., 2021).
 
-### D. Segmentação de Imagens Sísmicas com Poucos Rótulos e Métricas de Avaliação
-Na interpretação sísmica, o pré-treinamento no domínio-alvo seguido de ajuste fino com poucos exemplos rotulados melhora a qualidade e a estabilidade da segmentação em comparação ao treinamento do zero quando há poucos rótulos disponíveis (Monteiro et al., 2022).
+### D. Few-Label Seismic Image Segmentation and Evaluation Metrics
+In seismic interpretation, pretraining on the target domain followed by fine-tuning with few labeled examples improves segmentation quality and stability compared to training from scratch when labeled data are scarce (Monteiro et al., 2022).
 
-Na avaliação de segmentação multiclasse e diagnósticos sobre as classes $c \in \{1, \dots, C\}$, o índice médio de interseção sobre a união ($\text{mIoU}$) e o coeficiente de correlação de Matthews ($\text{MCC}$) complementam a acurácia por pixel, a acurácia média por classe e o IoU ponderado pela frequência em `Teste 1` e `Teste 2`:
+For multiclass segmentation evaluation and diagnostics across classes $c \in \{1, \dots, C\}$, mean intersection over union ($\text{mIoU}$) and Matthews correlation coefficient ($\text{MCC}$) complement pixel accuracy, mean class accuracy, and frequency-weighted IoU on `Test 1` and `Test 2`:
 
 $$\text{IoU}_c = \frac{TP_c}{TP_c + FP_c + FN_c}, \qquad \text{mIoU} = \frac{1}{C} \sum_{c=1}^{C} \text{IoU}_c$$
 
@@ -60,40 +60,40 @@ $$\text{MCC} = \frac{TP \cdot TN - FP \cdot FN}{\sqrt{(TP + FP)(TP + FN)(TN + FP
 
 ---
 
-## 🔄 4. Fluxo do Pipeline
+## 🔄 4. Pipeline Workflow
 
 ```text
-[Dataset F3 Holanda (Alaudah et al., 2019)]
+[F3 Netherlands Dataset (Alaudah et al., 2019)]
                        │
                        ▼
-  [Preparação de Dados e Atributos Físicos de 4 Canais]
+  [Data Preparation and 4-Channel Physical Attributes]
                        │
           ┌────────────┴────────────┐
           ▼                         ▼
-[ExactUNet do Zero]      [Pré-Treino SimCLR]
+[ExactUNet From Scratch]    [SimCLR Pretraining]
           │                         │
           │                         ▼
-          │             [Ajuste Fino: ExactUNet]
+          │             [Fine-Tuning: ExactUNet]
           │                         │
           └────────────┬────────────┘
                        ▼
-   [Avaliação Multissemente (1%, 5%, 10%, 100%)]
+  [Multi-Seed Evaluation (1%, 5%, 10%, 100%)]
                        │
                        ▼
-   [Testes de Ruído, Incerteza e Diagnósticos]
-        (mIoU, MCC, Matriz de Confusão, UMAP, ROC)
+  [Noise Tests, Uncertainty, and Diagnostics]
+    (mIoU, MCC, Confusion Matrix, UMAP, ROC)
 ```
 
-1. **Preparação de Dados e Atributos Físicos de 4 Canais:** Organiza as fatias sísmicas do F3 Holanda e os atributos físicos de 4 canais (Alaudah et al., 2019), mantendo regiões de teste separadas no espaço (`Teste 1` e `Teste 2`) e frações de rótulos (`1%`, `5%`, `10%` e `100%` dos inlines de treino).
-2. **Paradigmas de Treinamento em Paralelo:**
-   * **Do Zero (`Scratch`):** Treina o `ExactUNet` diretamente a partir da inicialização aleatória em cada fração de rótulos.
-   * **SimCLR + Ajuste Fino:** Executa o pré-treinamento contrastivo autossupervisionado (`SimCLR`) em todo o volume F3 sem rótulos (Chen et al., 2020; Monteiro et al., 2022) e realiza o ajuste fino do `ExactUNet` em `1%`, `5%`, `10%` e `100%` dos inlines de treino.
-3. **Benchmark Multissemente:** Repete os experimentos em múltiplas sementes aleatórias para medir média, variância e estabilidade entre regimes de rótulos, gerando a curva de $\text{mIoU}$ versus fração de rótulos central para o estudo.
-4. **Testes de Ruído, Incerteza e Diagnósticos:** Avalia a robustez sob perturbações de ruído e analisa o comportamento do modelo por meio de $\text{mIoU}$, $\text{MCC}$, matrizes de confusão, projeções UMAP, curvas ROC e mapas de entropia espacial.
+1. **Data Preparation and 4-Channel Physical Attributes:** Organizes F3 Netherlands seismic slices and 4-channel physical attributes (Alaudah et al., 2019), keeping spatially separated test regions (`Test 1` and `Test 2`) and label fractions (`1%`, `5%`, `10%`, and `100%` of training inlines).
+2. **Parallel Training Paradigms:**
+   - **From Scratch (`Scratch`):** Trains `ExactUNet` directly from random initialization on each label fraction.
+   - **SimCLR + Fine-Tuning:** Runs self-supervised contrastive pretraining (`SimCLR`) across the full unlabeled F3 volume (Chen et al., 2020; Monteiro et al., 2022) and fine-tunes `ExactUNet` on `1%`, `5%`, `10%`, and `100%` of training inlines.
+3. **Multi-Seed Benchmark:** Repeats experiments across multiple random seeds to measure mean, variance, and stability across label regimes, producing the central `mIoU` versus label fraction curve for the study.
+4. **Noise Tests, Uncertainty, and Diagnostics:** Evaluates robustness under noise perturbations and analyzes model behavior through `mIoU`, `MCC`, confusion matrices, UMAP projections, ROC curves, and spatial entropy maps.
 
 ---
 
-## 📁 5. Estrutura do Repositório
+## 📁 5. Repository Structure
 
 ```text
 f3-seismic-facies/
@@ -109,49 +109,51 @@ f3-seismic-facies/
     └── simclr_comparison/
 ```
 
-* `README.md`: Finalidade e contexto no Programa de Pós-Graduação em Geofísica da UFPA, objetivos, fundamentação teórica, equações, fluxo do pipeline, resultados visuais, estrutura do repositório e referência
-* `.gitignore`:Arquivos temporários, pacotes pesados, pesos e arrays ignorados.
-* `f3-tarefa-final.ipynb`: Notebook principal com preparação dos dados, atributos de 4 canais, treino/ajuste fino (Scratch e SimCLR), avaliação multissemente, testes de ruído e exportação de diagnósticos.
-* `results/`: Resumos de avaliação (.json), tabelas (.csv) e gráficos diagnósticos (.png) gerados nos experimentos.
+- `README.md`: Purpose and context in the Graduate Program in Geophysics at UFPA, objectives, theoretical background, equations, pipeline workflow, visual results, repository structure, and references.
+- `.gitignore`: Temporary files, heavy packages, weights, and ignored arrays.
+- `f3-tarefa-final.ipynb`: Main notebook covering data preparation, 4-channel attributes, training/fine-tuning (`Scratch` and `SimCLR`), multi-seed evaluation, noise tests, and diagnostic exports.
+- `results/`: Evaluation summaries (`.json`), tables (`.csv`), and diagnostic plots (`.png`) generated during the experiments.
 
 ---
 
-## 📊 Principais Resultados Visuais
+## 📊 Main Visual Results
 
-### Comparação SimCLR vs. Scratch (5 seeds)
-![Comparação SimCLR vs Scratch](results/simclr_comparison/fig_simclr_vs_scratch.png)
+### SimCLR vs. Scratch Comparison (5 seeds)
+![SimCLR vs Scratch Comparison](results/simclr_comparison/fig_simclr_vs_scratch.png)
 
-### Eficiência de Rótulos — ExactUNet Scratch (5 seeds)
-![Eficiência ExactUNet 5 seeds](results/multiseed_scratch/fig_unet_5seeds_efficiency.png)
+### Label Efficiency — ExactUNet Scratch (5 seeds)
+![ExactUNet 5 Seeds Efficiency](results/multiseed_scratch/fig_unet_5seeds_efficiency.png)
 
-### Auditoria Final, Matriz de Confusão e Incerteza (XAI)
-![Matriz de Confusão Test1](results/final_audit/fig_cm_test1.png)
-![Incerteza e XAI](results/final_audit/fig_xai_uncertainty.png)
+### Final Audit, Confusion Matrix, and Uncertainty (XAI)
+![Test1 Confusion Matrix](results/final_audit/fig_cm_test1.png)
+![Uncertainty and XAI](results/final_audit/fig_xai_uncertainty.png)
 
-### Baselines e Análise de Atributos (PCA)
-![Atributos e PCA](results/fig_step3_attributes_pca.png)
-![Comparação de Baselines](results/fig_step4_baselines.png)
-
-## ⚙️ 6. Reprodutibilidade e Fluxo de Trabalho
-
-1. 📥 **Preparação do Dataset e Ambiente:** Configure o ambiente e o dataset F3 Holanda (Alaudah et al., 2019) em `f3-tarefa-final.ipynb`.
-2. 🧪 **Execução Multissemente:** Execute as células de treino e avaliação nas sementes aleatórias e frações de rótulos (`1%`, `5%`, `10%` e `100%` dos inlines de treino), incluindo testes de ruído e análises diagnósticas.
-3. 🔄 **Sincronização do Repositório:** Atualize a branch `main` de `YanaPinheiro/f3-seismic-facies` com o notebook e os artefatos leves para a disciplina e o artigo comparativo.
+### Baselines and Attribute Analysis (PCA)
+![Attributes and PCA](results/fig_step3_attributes_pca.png)
+![Baselines Comparison](results/fig_step4_baselines.png)
 
 ---
 
-## 📚 7. Referências
+## ⚙️ 6. Reproducibility and Workflow
 
-* Alaudah, Y., Michałowicz, P., Alfarraj, M., e AlRegib, G. (2019). A machine learning benchmark for facies classification. *arXiv preprint arXiv:1901.07659* (também publicado em *Interpretation*, 7(3), SE175–SE187).
-* Chen, T., Kornblith, S., Norouzi, M., e Hinton, G. (2020). A simple framework for contrastive learning of visual representations. *Proceedings of the 37th International Conference on Machine Learning (ICML)*, PMLR 119, 1597–1607.
-* He, K., Chen, X., Xie, S., Li, Y., Dollár, P., e Girshick, R. (2021). Masked autoencoders are scalable vision learners. *arXiv preprint arXiv:2111.06377*.
-* Monteiro, B. A. A., Oliveira, H., e dos Santos, J. A. (2022). Self-supervised learning for seismic image segmentation from few-labeled samples. *IEEE Geoscience and Remote Sensing Letters*, 19, 8028805.
+1. 📥 **Dataset and Environment Setup:** Configure the environment and the F3 Netherlands dataset (Alaudah et al., 2019) in `f3-tarefa-final.ipynb`.
+2. 🧪 **Multi-Seed Execution:** Run the training and evaluation cells across random seeds and label fractions (`1%`, `5%`, `10%`, and `100%` of training inlines), including noise tests and diagnostic analyses.
+3. 🔄 **Repository Synchronization:** Update the `main` branch of `YanaPinheiro/f3-seismic-facies` with the notebook and lightweight artifacts for the course and comparative paper.
 
 ---
 
-## 👩‍🔬 Autora e Contexto Acadêmico
+## 📚 7. References
 
-* **Autora:** Yana Carolina Pinheiro Machado — Geofísica, Programa de Pós-Graduação em Geofísica (UFPA)
-* **Programa e Disciplina:** Programa de Pós-Graduação em Geofísica — **Tópicos Especiais em Processamento**, UFPA
-* **Orientador / Docente:** Prof. Dr. José Jadsom Sampaio de Figueiredo
-* **Finalidade:** Trabalho computacional individual da disciplina **Tópicos Especiais em Processamento** no Programa de Pós-Graduação em Geofísica (UFPA), utilizado em um artigo comparativo e na avaliação do curso.
+- Alaudah, Y., Michałowicz, P., Alfarraj, M., and AlRegib, G. (2019). A machine learning benchmark for facies classification. *arXiv preprint arXiv:1901.07659* (also published in *Interpretation*, 7(3), SE175–SE187).
+- Chen, T., Kornblith, S., Norouzi, M., and Hinton, G. (2020). A simple framework for contrastive learning of visual representations. *Proceedings of the 37th International Conference on Machine Learning (ICML)*, PMLR 119, 1597–1607.
+- He, K., Chen, X., Xie, S., Li, Y., Dollár, P., and Girshick, R. (2021). Masked autoencoders are scalable vision learners. *arXiv preprint arXiv:2111.06377*.
+- Monteiro, B. A. A., Oliveira, H., and dos Santos, J. A. (2022). Self-supervised learning for seismic image segmentation from few-labeled samples. *IEEE Geoscience and Remote Sensing Letters*, 19, 8028805.
+
+---
+
+## 👩‍🔬 Author and Academic Context
+
+- **Author:** Yana Carolina Pinheiro Machado — Geophysics, Graduate Program in Geophysics (UFPA)
+- **Program and Course:** Graduate Program in Geophysics — **Special Topics in Processing** (*Tópicos Especiais em Processamento*), UFPA
+- **Advisor / Instructor:** Prof. Dr. José Jadsom Sampaio de Figueiredo
+- **Purpose:** Individual computational project for the course **Special Topics in Processing** in the Graduate Program in Geophysics (UFPA), used in a comparative paper and course assessment.
