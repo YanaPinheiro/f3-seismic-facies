@@ -1,0 +1,22 @@
+{
+  "best_val_mIoU": 0.5975796205924464,
+  "test1_mIoU": 0.6852337255802913,
+  "test2_mIoU": 0.6045232982098546,
+  "test1_per_facies_IoU": {
+    "Upper North Sea": 0.8484021322071434,
+    "Middle North Sea": 0.7642060134649,
+    "Lower North Sea": 0.9020996677740863,
+    "Rijnland/Chalk": 0.5832172260924636,
+    "Scruff": 0.583278058889453,
+    "Zechstein": 0.4301992550537012
+  },
+  "test2_per_facies_IoU": {
+    "Upper North Sea": 0.9225983227157522,
+    "Middle North Sea": 0.8023485942224231,
+    "Lower North Sea": 0.8954806682098055,
+    "Rijnland/Chalk": 0.45995529773517135,
+    "Scruff": 0.1649082854448734,
+    "Zechstein": 0.38184862093110183
+  },
+  "elapsed_seconds": 422.12776160240173
+}
