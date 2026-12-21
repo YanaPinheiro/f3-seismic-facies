@@ -34,9 +34,9 @@ O bloco F3 da Holanda, no Mar do Norte, disponibiliza um benchmark sísmico e ge
 ### B. Aprendizado Contrastivo Autossupervisionado (`SimCLR`)
 A anotação manual de dados sísmicos é cara e demorada, o que motiva o pré-treinamento autossupervisionado sem rótulos manuais em todo o volume F3 (Monteiro et al., 2022). No aprendizado contrastivo, versões aumentadas do mesmo patch (pares positivos) se aproximam no espaço latente enquanto patches diferentes se afastam, sem uso de rótulos nessa etapa, otimizando uma perda cruzada normalizada escalada por temperatura (`NT-Xent`) com codificador base $f(\cdot)$ e cabeça de projeção não linear $g(\cdot)$ antes da transferência para tarefas posteriores (Chen et al., 2020).
 
-Para um par positivo $(i, j)$ em um lote de $2N$ amostras aumentadas, a perda `NT-Xent` com temperatura $\tau > 0$ e similaridade do cosseno $\text{sim}(u, v) = \frac{u^\top v}{\Vert{}u\Vert{}\Vert{}v\Vert{}}$ é dada por:
+Para um par positivo $(i, j)$ em um lote de $2N$ amostras aumentadas, a perda `NT-Xent` com temperatura $\tau > 0$ e similaridade do cosseno $\text{sim}(u, v) = \frac{u^\top v}{\|u\| \|v\|}$ é dada por:
 
-$$\ell_{i,j} = -\log \frac{\exp\big(\text{sim}(z_i, z_j) / \tau\big)}{\sum_{k=1}^{2N} \mathbb{I}_{[k \neq i]} \exp\big(\text{sim}(z_i, z_k) / \tau\big)}$$
+$$\ell_{i,j} = -\log \frac{\exp(\text{sim}(z_i, z_j) / \tau)}{\sum_{k=1}^{2N} \mathbb{I}_{[k \neq i]} \exp(\text{sim}(z_i, z_k) / \tau)}$$
 
 em que $z_i = g(h_i)$ e $h_i = f(\tilde{x}_i)$ (Chen et al., 2020).
 
