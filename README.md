@@ -101,6 +101,12 @@ f3-seismic-facies/
 ├── .gitignore
 ├── f3-tarefa-final.ipynb
 └── results/
+    ├── bloco_b3/
+    ├── bloco_b3_ablation/
+    ├── bloco_b3_training_plots/
+    ├── final_audit/
+    ├── multiseed_scratch/
+    └── simclr_comparison/
 ```
 
 * `README.md`: Finalidade e contexto no Programa de Pós-Graduação em Geofísica da UFPA, objetivos, fundamentação teórica, equações, fluxo do pipeline, estrutura do repositório e referências.
