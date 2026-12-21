@@ -1,0 +1,10 @@
+{
+  "pretrain_seed": 42,
+  "epochs": 25,
+  "batch_size": 24,
+  "lr": 0.001,
+  "temperature": 0.2,
+  "elapsed_seconds": 32.69308662414551,
+  "mean": 0.002449519233778119,
+  "std": 0.23065871000289917
+}
