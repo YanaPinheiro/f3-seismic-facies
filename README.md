@@ -109,12 +109,28 @@ f3-seismic-facies/
     └── simclr_comparison/
 ```
 
-* `README.md`: Finalidade e contexto no Programa de Pós-Graduação em Geofísica da UFPA, objetivos, fundamentação teórica, equações, fluxo do pipeline, estrutura do repositório e referências.
-* `.gitignore`: Arquivos temporários, pacotes pesados, pesos e arrays ignorados.
-* `f3-tarefa-final.ipynb`: Notebook principal com preparação dos dados, atributos de 4 canais, treino/ajuste fino (`Scratch` e `SimCLR`), avaliação multissemente, testes de ruído e exportação de diagnósticos.
-* `results/`: Resumos de avaliação, tabelas (`.csv`) e gráficos diagnósticos (`.png`) gerados nos experimentos.
+* `README.md`: Finalidade e contexto no Programa de Pós-Graduação em Geofísica da UFPA, objetivos, fundamentação teórica, equações, fluxo do pipeline, resultados visuais, estrutura do repositório e referência
+* `.gitignore`:Arquivos temporários, pacotes pesados, pesos e arrays ignorados.
+* `f3-tarefa-final.ipynb`: Notebook principal com preparação dos dados, atributos de 4 canais, treino/ajuste fino (Scratch e SimCLR), avaliação multissemente, testes de ruído e exportação de diagnósticos.
+* `results/`: Resumos de avaliação (.json), tabelas (.csv) e gráficos diagnósticos (.png) gerados nos experimentos.
 
 ---
+
+## 📊 Principais Resultados Visuais
+
+### Comparação SimCLR vs. Scratch (5 seeds)
+![Comparação SimCLR vs Scratch](results/simclr_comparison/fig_simclr_vs_scratch.png)
+
+### Eficiência de Rótulos — ExactUNet Scratch (5 seeds)
+![Eficiência ExactUNet 5 seeds](results/multiseed_scratch/fig_unet_5seeds_efficiency.png)
+
+### Auditoria Final, Matriz de Confusão e Incerteza (XAI)
+![Matriz de Confusão Test1](results/final_audit/fig_cm_test1.png)
+![Incerteza e XAI](results/final_audit/fig_xai_uncertainty.png)
+
+### Baselines e Análise de Atributos (PCA)
+![Atributos e PCA](results/fig_step3_attributes_pca.png)
+![Comparação de Baselines](results/fig_step4_baselines.png)
 
 ## ⚙️ 6. Reprodutibilidade e Fluxo de Trabalho
 
