@@ -118,19 +118,28 @@ f3-seismic-facies/
 
 ## 📊 Main Visual Results
 
-### SimCLR vs. Scratch Comparison (5 seeds)
-![SimCLR vs Scratch Comparison](results/simclr_comparison/fig_simclr_vs_scratch.png)
+### F3 Dataset Overview & Split / Facies Distribution
+![F3 Dataset Overview](results/bloco_b3/fig_b3_f3_overview.png)
 
-### Label Efficiency — ExactUNet Scratch (5 seeds)
+### Noise Stress Tests — Test 1 (noise005 & noise010)
+![Fine-Tuning Depth Noise 005 Test 1](results/bloco_b3/fig_b3_finetune_depth_noise005_test1.png)
+![Fine-Tuning Depth Noise 010 Test 1](results/bloco_b3/fig_b3_finetune_depth_noise010_test1.png)
+
+### Seismic Sections — Test 2
+![Fine-Tuning Sections Test 2](results/bloco_b3/fig_b3_finetune_sections_test2.png)
+
+### Training Curves & 4-Channel Noise Comparison
+![Training Curves](results/bloco_b3/fig_b3_training_curves.png)
+![Training Comparison 4-Channel Noise](results/bloco_b3_training_plots/fig_b3_training_comparison_4ch_noise.png)
+
+### 4-Channel Ablation — Clean Baseline (noise000, Test 1)
+![4-Channel Ablation Clean Baseline Test 1](results/bloco_b3_ablation/fig_b3_ablation_4ch_noise000_test1.png)
+
+### Spatial Uncertainty & Explainable Diagnostics (XAI)
+![Spatial Uncertainty and XAI](results/final_audit/fig_xai_uncertainty.png)
+
+### Multi-Seed Label Efficiency — ExactUNet Scratch (5 seeds)
 ![ExactUNet 5 Seeds Efficiency](results/multiseed_scratch/fig_unet_5seeds_efficiency.png)
-
-### Final Audit, Confusion Matrix, and Uncertainty (XAI)
-![Test1 Confusion Matrix](results/final_audit/fig_cm_test1.png)
-![Uncertainty and XAI](results/final_audit/fig_xai_uncertainty.png)
-
-### Baselines and Attribute Analysis (PCA)
-![Attributes and PCA](results/fig_step3_attributes_pca.png)
-![Baselines Comparison](results/fig_step4_baselines.png)
 
 ---
 
