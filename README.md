@@ -163,7 +163,6 @@ f3-seismic-facies/
 ## License
 
 The notebook does not specify a software license. Define the repository license prior to redistribution and consult the specific terms of the F3 Netherlands dataset.
----
 
 ## 👩‍🔬 Author and Academic Context
 
