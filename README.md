@@ -160,6 +160,12 @@ f3-seismic-facies/
 
 ---
 
+##  Licença
+
+O notebook não especifica uma licença de software. Defina a licença do repositório antes da redistribuição e consulte os termos próprios do dataset F3 Netherlands.
+
+---
+
 ## 👩‍🔬 Author and Academic Context
 
 - **Author:** Yana Carolina Pinheiro Machado — Geophysics, Graduate Program in Geophysics (UFPA)
